@@ -43,6 +43,12 @@ final class ReaScript
     {
         $songName = self::oneLine(sprintf('%s - %s', $song->artist, $song->title));
         $lua = sprintf("-- Rumblecast FX chain: %s\n-- In REAPER, select a track, then run this script (Actions > Load ReaScript).\n\n", $songName);
+        foreach ($fxChain->steps as $step) {
+            if ($step->plugin->provisional) {
+                $lua .= "-- Warning: some values come from provisional plugin surveys, not yet measured in REAPER.\n\n";
+                break;
+            }
+        }
         $lua .= self::HEADER;
 
         foreach ($fxChain->steps as $position => $step) {

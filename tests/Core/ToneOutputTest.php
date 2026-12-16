@@ -16,7 +16,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Main test point: a tone sheet and the versioned catalogue produce the FX chain, the recipe and the script.
- * Expected normalized values are read by hand in the surveys of catalog/releves/.
+ * The test catalogue (tests/Fixtures/catalog) is a copy of the first catalogue and of its provisional surveys:
+ * expected normalized values are read by hand in those surveys, so replacing the real surveys does not change this test.
  */
 final class ToneOutputTest extends TestCase
 {
@@ -24,7 +25,7 @@ final class ToneOutputTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->producer = new OutputProducer(CatalogueLoader::fromDirectory(dirname(__DIR__, 2).'/catalog'));
+        $this->producer = new OutputProducer(CatalogueLoader::fromDirectory(dirname(__DIR__).'/Fixtures/catalog'));
     }
 
     public function testAnAmpIsEmulatedByItsPluginWithEachSettingConvertedThroughTheSurvey(): void
@@ -58,7 +59,7 @@ final class ToneOutputTest extends TestCase
 
         self::assertScriptContainsInOrder([
             'local track = reaper.GetSelectedTrack(0, 0)',
-            'fx = add_fx(track, {"VST3: Blue Cat\'s Free Amp (Blue Cat Audio)", "VST: Blue Cat\'s Free Amp (Blue Cat Audio)"})',
+            'fx = add_fx(track, {"VST3: Blue Cat\'s Free Amp (Blue Cat Audio)"})',
             'set_param(track, fx, "2:2", 1)',
             'set_param(track, fx, "3:3", 0.4)',
             'set_param(track, fx, "4:4", 0.6)',
@@ -105,6 +106,7 @@ final class ToneOutputTest extends TestCase
         self::assertTrue($output->recipe->hasProvisionalSurvey());
 
         self::assertScriptContainsInOrder([
+            '-- Warning: some values come from provisional plugin surveys, not yet measured in REAPER.',
             '-- 1. Blue Cat\'s Free Amp (emulates Ampeg SVT)',
             '-- 2. ReaEQ (emulates Ampeg 8x10 cabinet)',
             'fx = add_fx(track, {"VST: ReaEQ (Cockos)"})',
@@ -141,7 +143,7 @@ final class ToneOutputTest extends TestCase
     {
         $directory = sys_get_temp_dir().'/rumblecast-catalogue-'.bin2hex(random_bytes(4));
         mkdir($directory.'/releves', recursive: true);
-        $catalogueDirectory = dirname(__DIR__, 2).'/catalog';
+        $catalogueDirectory = dirname(__DIR__).'/Fixtures/catalog';
         copy($catalogueDirectory.'/releves/vst3-blue-cat-s-free-amp-blue-cat-audio.json', $directory.'/releves/vst3-blue-cat-s-free-amp-blue-cat-audio.json');
         copy($catalogueDirectory.'/releves/vst-reaeq-cockos.json', $directory.'/releves/vst-reaeq-cockos.json');
         $catalogue = (string) file_get_contents($catalogueDirectory.'/catalogue.json');

@@ -5,10 +5,7 @@
     "blue-cat-free-amp": {
       "name": "Blue Cat's Free Amp",
       "survey": "vst3-blue-cat-s-free-amp-blue-cat-audio.json",
-      "reaper_names": [
-        "VST3: Blue Cat's Free Amp (Blue Cat Audio)",
-        "VST: Blue Cat's Free Amp (Blue Cat Audio)"
-      ],
+      "reaper_names": ["VST3: Blue Cat's Free Amp (Blue Cat Audio)"],
       "download_url": "https://www.bluecataudio.com/Products/Product_FreeAmp/",
       "parameters": {
         "model": {"ident": "2:2", "label": "Model"},

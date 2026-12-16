@@ -27,12 +27,14 @@ final readonly class SurveyedParameter
         $unit = '';
         $decimals = 0;
         foreach ($positions as $position) {
-            if (1 !== preg_match('/^(-?\d+(?:\.(\d+))?)\s*(.*)$/', $position['display'], $matches)) {
+            if (1 !== preg_match('/^([+-]?\d+(?:\.(\d+))?)\s*(.*)$/', $position['display'], $matches)) {
                 continue;
             }
             if ([] === $numeric) {
                 $unit = $matches[3];
                 $decimals = strlen($matches[2]);
+            } elseif ($matches[3] !== $unit) {
+                throw new InvalidCatalogue(sprintf('Parameter "%s" (%s) displays both "%s" and "%s": a survey must use one unit.', $name, $ident, $unit, $matches[3]));
             }
             $numeric[] = ['normalized' => $position['normalized'], 'value' => (float) $matches[1]];
         }

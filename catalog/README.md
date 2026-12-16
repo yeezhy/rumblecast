@@ -38,3 +38,7 @@ Le **catalogue** (`catalogue.json`) liste les plugins que Rumblecast sait régle
 - Valeur numérique : interpolation linéaire entre les deux positions relevées qui l'encadrent, logarithmique pour les fréquences (unité `Hz`). Les positions non numériques (`-inf dB`) sont ignorées.
 - Texte affiché (`"Classic Bass"`) : position dont l'affichage correspond, de préférence sur un cran du paramètre.
 - Une valeur hors de l'échelle relevée est refusée.
+
+## Tests
+
+Le point de test principal (`tests/Core/ToneOutputTest.php`) utilise une copie figée du catalogue et de ses relevés (`tests/Fixtures/catalog/`) : modifier le catalogue réel ou remplacer un relevé provisoire ne change pas ce test. Le test web (`tests/Web/SongPageTest.php`) charge le catalogue réel.
