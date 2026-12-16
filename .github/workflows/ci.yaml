@@ -12,6 +12,9 @@ jobs:
         steps:
             - uses: actions/checkout@v4
 
+            - name: Faire tourner les conteneurs avec l'utilisateur du runner
+              run: echo "UID=$(id -u)" >> "$GITHUB_ENV" && echo "GID=$(id -g)" >> "$GITHUB_ENV"
+
             - name: Construire l'image PHP
               run: docker compose build php
 

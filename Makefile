@@ -1,6 +1,10 @@
 # Raccourcis pour le développement : tout passe par Docker Compose.
 .PHONY: build up down logs sh composer console test phpstan check
 
+# Conteneurs avec l'UID/GID de l'hôte : bash n'exporte pas UID et ne définit pas GID.
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
 DC = docker compose
 PHP = $(DC) exec php
 

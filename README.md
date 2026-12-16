@@ -20,6 +20,12 @@ Tout le projet tourne dans Docker : aucun PHP, Composer ou Symfony CLI n'est né
 
 Les ports se changent avec les variables `HTTP_PORT` et `MERCURE_PORT` (par exemple dans un fichier `.env` lu par Docker Compose, ou dans l'environnement du shell).
 
+Les conteneurs `php` et `worker` tournent avec l'utilisateur de l'hôte (variables `UID` et `GID`), pour que les fichiers qu'ils créent (`vendor/`, `var/`…) vous appartiennent. Le `Makefile` les exporte. Sans `make`, attention : bash n'exporte pas `UID` et ne définit pas `GID`, donc Docker Compose prend la valeur par défaut `1000`. Si votre `id -u` ou `id -g` est différent, ajoutez à votre `~/.bashrc` :
+
+```sh
+export UID GID=$(id -g)
+```
+
 ## Lancer le projet
 
 ```sh
