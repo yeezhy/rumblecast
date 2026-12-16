@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% set song = output.recipe.song %}
+
+{% block title %}{{ song.title }} · {{ song.artist }} · {{ 'app.name'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ song.title }} <small>{{ 'song.by'|trans({'%artist%': song.artist}) }}</small></h1>
+
+    {% if output.recipe.hasProvisionalSurvey %}
+        <p data-provisional-warning role="alert">{{ 'recipe.provisional_warning'|trans }}</p>
+    {% endif %}
+
+    <h2>{{ 'recipe.title'|trans }}</h2>
+    <ol>
+        {% for step in output.recipe.steps %}
+            <li data-recipe-step>
+                <h3><span data-plugin>{{ step.pluginName }}</span> <small>{{ 'recipe.emulates'|trans({'%gear%': step.gearName}) }}</small></h3>
+                <dl>
+                    {% for setting in step.settings %}
+                        <dt>{{ setting.label }}</dt>
+                        <dd>{{ setting.value }}</dd>
+                    {% endfor %}
+                </dl>
+            </li>
+        {% endfor %}
+    </ol>
+
+    <p><a href="{{ path('app_song_script', {id: song.id}) }}" download>{{ 'recipe.download_script'|trans }}</a></p>
+{% endblock %}

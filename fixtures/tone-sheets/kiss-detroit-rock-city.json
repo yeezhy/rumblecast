@@ -1,0 +1,10 @@
+{
+  "note": "Hand-written tone sheet for the first slice (ticket #6). It is not the result of an investigation: gear and settings are not sourced.",
+  "song": {"id": "kiss-detroit-rock-city", "artist": "Kiss", "title": "Detroit Rock City"},
+  "pedals": [],
+  "amp": {"gear": "ampeg-svt", "settings": {"gain": 4, "bass": 6, "midrange": 5, "treble": 7}},
+  "cabinet": {"gear": "ampeg-810e", "settings": {}},
+  "studio": [
+    {"gear": "studio-eq", "settings": {"low_db": 2, "mid_db": 0, "high_db": 1}}
+  ]
+}

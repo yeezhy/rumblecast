@@ -2,3 +2,10 @@ app:
     name: Rumblecast
 home:
     tagline: Find the bass tone of a song and get a REAPER FX chain to recreate it.
+song:
+    by: by %artist%
+recipe:
+    title: Recipe
+    emulates: emulates %gear%
+    download_script: Download the REAPER script
+    provisional_warning: Some plugin settings come from provisional surveys, not yet measured in REAPER. The values may not match what the plugins display.
