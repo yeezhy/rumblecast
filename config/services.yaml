@@ -21,3 +21,8 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # The catalogue is versioned data: catalog/catalogue.json and the plugin surveys of catalog/releves/.
+    App\Core\Catalogue\Catalogue:
+        factory: ['App\Core\Catalogue\CatalogueLoader', 'fromDirectory']
+        arguments: ['%kernel.project_dir%/catalog']
