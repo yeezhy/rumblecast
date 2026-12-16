@@ -1,0 +1,64 @@
+services:
+  php:
+    build:
+      context: .
+      target: app_dev
+    image: rumblecast-php:dev
+    # UID n'est pas exporté par bash et GID n'existe pas : sans `make` ni export, on retombe sur 1000.
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ":80"
+    volumes:
+      - ./:/app
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  worker:
+    image: rumblecast-php:dev
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: unless-stopped
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "-vv"]
+    healthcheck:
+      disable: true
+    volumes:
+      - ./:/app
+    depends_on:
+      php:
+        condition: service_started
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:${POSTGRES_VERSION:-17}-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - database_data:/var/lib/postgresql/data
+
+  mercure:
+    image: dunglas/mercure
+    restart: unless-stopped
+    environment:
+      SERVER_NAME: ":80"
+      MERCURE_PUBLISHER_JWT_KEY: "${MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}"
+      MERCURE_SUBSCRIBER_JWT_KEY: "${MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}"
+      MERCURE_EXTRA_DIRECTIVES: |
+        cors_origins http://localhost:${HTTP_PORT:-8080}
+        anonymous
+    ports:
+      - "${MERCURE_PORT:-3000}:80"
+
+volumes:
+  database_data:

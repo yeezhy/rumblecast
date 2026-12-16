@@ -1,0 +1,74 @@
+{
+  "format": "rumblecast-catalogue",
+  "version": 1,
+  "plugins": {
+    "blue-cat-free-amp": {
+      "name": "Blue Cat's Free Amp",
+      "survey": "vst3-blue-cat-s-free-amp-blue-cat-audio.json",
+      "reaper_names": ["VST3: Blue Cat's Free Amp (Blue Cat Audio)"],
+      "download_url": "https://www.bluecataudio.com/Products/Product_FreeAmp/",
+      "parameters": {
+        "model": {"ident": "2:2", "label": "Model"},
+        "drive": {"ident": "3:3", "label": "Drive"},
+        "bass": {"ident": "4:4", "label": "Bass"},
+        "mid": {"ident": "5:5", "label": "Mid"},
+        "treble": {"ident": "6:6", "label": "Treble"}
+      }
+    },
+    "reaeq": {
+      "name": "ReaEQ",
+      "survey": "vst-reaeq-cockos.json",
+      "reaper_names": ["VST: ReaEQ (Cockos)"],
+      "download_url": "https://www.reaper.fm/download.php",
+      "parameters": {
+        "low_shelf_freq": {"ident": "0", "label": "Low shelf frequency"},
+        "low_shelf_gain": {"ident": "1", "label": "Low shelf gain"},
+        "band_freq": {"ident": "3", "label": "Band 1 frequency"},
+        "band_gain": {"ident": "4", "label": "Band 1 gain"},
+        "high_shelf_freq": {"ident": "9", "label": "High shelf frequency"},
+        "high_shelf_gain": {"ident": "10", "label": "High shelf gain"}
+      }
+    }
+  },
+  "gear": {
+    "ampeg-svt": {
+      "name": "Ampeg SVT",
+      "category": "amp",
+      "plugin": "blue-cat-free-amp",
+      "fixed": {"model": "Classic Bass"},
+      "settings": {
+        "gain": {"range": [0, 10], "default": 5, "parameter": "drive", "scale": [0, 10]},
+        "bass": {"range": [0, 10], "default": 5, "parameter": "bass", "scale": [-12, 12]},
+        "midrange": {"range": [0, 10], "default": 5, "parameter": "mid", "scale": [-12, 12]},
+        "treble": {"range": [0, 10], "default": 5, "parameter": "treble", "scale": [-12, 12]}
+      }
+    },
+    "ampeg-810e": {
+      "name": "Ampeg 8x10 cabinet",
+      "category": "cabinet",
+      "plugin": "reaeq",
+      "fixed": {
+        "band_freq": 100,
+        "band_gain": 3,
+        "high_shelf_freq": 4000,
+        "high_shelf_gain": -12
+      },
+      "settings": {}
+    },
+    "studio-eq": {
+      "name": "Studio EQ",
+      "category": "studio",
+      "plugin": "reaeq",
+      "fixed": {
+        "low_shelf_freq": 100,
+        "band_freq": 800,
+        "high_shelf_freq": 5000
+      },
+      "settings": {
+        "low_db": {"range": [-12, 12], "default": 0, "parameter": "low_shelf_gain"},
+        "mid_db": {"range": [-12, 12], "default": 0, "parameter": "band_gain"},
+        "high_db": {"range": [-12, 12], "default": 0, "parameter": "high_shelf_gain"}
+      }
+    }
+  }
+}

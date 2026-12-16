@@ -1,0 +1,14 @@
+parameters:
+    level: max
+    paths:
+        - src/
+        - tests/
+    tmpDir: var/cache/phpstan
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+
+services:
+    -
+        class: App\Tests\Architecture\CoreIsolationRules
+        tags:
+            - phpat.test
