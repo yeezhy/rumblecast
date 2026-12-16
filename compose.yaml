@@ -19,6 +19,8 @@ services:
     image: rumblecast-php:dev
     restart: unless-stopped
     command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600", "-vv"]
+    healthcheck:
+      disable: true
     volumes:
       - ./:/app
     depends_on:
