@@ -1,0 +1,25 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+jobs:
+    checks:
+        name: PHPStan et PHPUnit (Docker)
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Construire l'image PHP
+              run: docker compose build php
+
+            - name: Installer les dépendances
+              run: docker compose run --rm --no-deps php composer install --no-interaction --no-progress --prefer-dist
+
+            - name: PHPStan
+              run: docker compose run --rm --no-deps php composer phpstan
+
+            - name: PHPUnit
+              run: docker compose run --rm --no-deps php composer test
