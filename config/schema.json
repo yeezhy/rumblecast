@@ -6609,6 +6609,49 @@
                     "enabled": true
                 },
                 "description": "Web links configuration"
+            },
+            "web_profiler": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "toolbar": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "ajax_replace": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false,
+                                        "description": "Replace toolbar on AJAX requests"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "ajax_replace": false
+                        },
+                        "description": "Profiler toolbar configuration"
+                    },
+                    "intercept_redirects": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "excluded_ajax_paths": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "^/((index|app(_[\\w]+)?)\\.php/)?_wdt"
+                    }
+                },
+                "additionalProperties": false
             }
         }
     },
@@ -6652,6 +6695,108 @@
         },
         "web_link": {
             "$ref": "#/$defs/nodes/web_link"
+        },
+        "when@dev": {
+            "$ref": "#/$defs/types/object_null",
+            "properties": {
+                "asset": {
+                    "$ref": "#/$defs/nodes/asset"
+                },
+                "cache": {
+                    "$ref": "#/$defs/nodes/cache"
+                },
+                "doctrine": {
+                    "$ref": "#/$defs/nodes/doctrine"
+                },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
+                "framework": {
+                    "$ref": "#/$defs/nodes/framework"
+                },
+                "http_client": {
+                    "$ref": "#/$defs/nodes/http_client"
+                },
+                "imports": true,
+                "mercure": {
+                    "$ref": "#/$defs/nodes/mercure"
+                },
+                "messenger": {
+                    "$ref": "#/$defs/nodes/messenger"
+                },
+                "monolog": {
+                    "$ref": "#/$defs/nodes/monolog"
+                },
+                "parameters": true,
+                "router": {
+                    "$ref": "#/$defs/nodes/router"
+                },
+                "services": true,
+                "translation": {
+                    "$ref": "#/$defs/nodes/translation"
+                },
+                "twig": {
+                    "$ref": "#/$defs/nodes/twig"
+                },
+                "web_link": {
+                    "$ref": "#/$defs/nodes/web_link"
+                },
+                "web_profiler": {
+                    "$ref": "#/$defs/nodes/web_profiler"
+                }
+            },
+            "additionalProperties": false
+        },
+        "when@test": {
+            "$ref": "#/$defs/types/object_null",
+            "properties": {
+                "asset": {
+                    "$ref": "#/$defs/nodes/asset"
+                },
+                "cache": {
+                    "$ref": "#/$defs/nodes/cache"
+                },
+                "doctrine": {
+                    "$ref": "#/$defs/nodes/doctrine"
+                },
+                "doctrine_migrations": {
+                    "$ref": "#/$defs/nodes/doctrine_migrations"
+                },
+                "framework": {
+                    "$ref": "#/$defs/nodes/framework"
+                },
+                "http_client": {
+                    "$ref": "#/$defs/nodes/http_client"
+                },
+                "imports": true,
+                "mercure": {
+                    "$ref": "#/$defs/nodes/mercure"
+                },
+                "messenger": {
+                    "$ref": "#/$defs/nodes/messenger"
+                },
+                "monolog": {
+                    "$ref": "#/$defs/nodes/monolog"
+                },
+                "parameters": true,
+                "router": {
+                    "$ref": "#/$defs/nodes/router"
+                },
+                "services": true,
+                "translation": {
+                    "$ref": "#/$defs/nodes/translation"
+                },
+                "twig": {
+                    "$ref": "#/$defs/nodes/twig"
+                },
+                "web_link": {
+                    "$ref": "#/$defs/nodes/web_link"
+                },
+                "web_profiler": {
+                    "$ref": "#/$defs/nodes/web_profiler"
+                }
+            },
+            "additionalProperties": false
         }
     },
     "patternProperties": {
