@@ -1,0 +1,4 @@
+app:
+    name: Rumblecast
+home:
+    tagline: Find the bass tone of a song and get a REAPER FX chain to recreate it.
