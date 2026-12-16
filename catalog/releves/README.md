@@ -21,6 +21,15 @@ JSON encodé en UTF-8, indenté de deux espaces, clés dans un ordre stable (les
 | `grid_step` | nombre | Pas de la grille de positions relevées (`0.05`). |
 | `parameters` | liste | Un objet par paramètre, dans l'ordre de leurs indices. |
 
+Clés facultatives (jamais écrites par le script de relevé) :
+
+| Clé | Type | Contenu |
+|---|---|---|
+| `provisional` | booléen | `true` si le relevé est **provisoire** : simulé ou supposé, pas mesuré dans REAPER. Absente = relevé réel. |
+| `provisional_note` | chaîne | Ce qui est documenté et ce qui est supposé dans un relevé provisoire. |
+
+Un relevé provisoire permet d'avancer en attendant la mesure réelle ; il doit être remplacé par un vrai relevé avant toute mise en production. Le code qui lit les relevés (catalogue, tests) doit les signaler (avertissement, marque dans le catalogue) et ne jamais les traiter comme des mesures.
+
 Chaque paramètre :
 
 | Clé | Type | Contenu |
@@ -80,6 +89,15 @@ Relevé abrégé (deux paramètres, positions tronquées ; un vrai relevé liste
   ]
 }
 ```
+
+## Plugins relevés
+
+| Plugin | Nom dans REAPER | Téléchargement | Relevé |
+|---|---|---|---|
+| ReaEQ (natif REAPER) | `VST: ReaEQ (Cockos)` *(provisoire, à confirmer)* | Fourni avec REAPER | `vst-reaeq-cockos.json` **provisoire** |
+| Blue Cat's Free Amp v2 | `VST3: Blue Cat's Free Amp (Blue Cat Audio)` *(provisoire, à confirmer ; VST2 : `VST: Blue Cat's Free Amp (Blue Cat Audio)` supposé)* | <https://www.bluecataudio.com/Products/Product_FreeAmp/> (Windows 64 bits VST3 : `https://www.bluecataudio.com/Vault/Products/Product_FreeAmp/BlueCatFreeAmpVST3-x64Setup.exe`) | `vst3-blue-cat-s-free-amp-blue-cat-audio.json` **provisoire** |
+
+Blue Cat's Free Amp v2 : le paramètre **`Model`** sélectionne le modèle d'ampli (« classic clean », « classic drive », « modern drive », « classic bass » d'après le [manuel](https://www.bluecataudio.com/Doc/Product_FreeAmp/)) ; l'ordre des crans et l'identifiant VST3 sont supposés tant que le relevé réel (ticket #5) n'est pas fait.
 
 ## Limites connues
 
